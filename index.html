@@ -1,0 +1,853 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portfolio - Mariam Noaman</title>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #ec4899;
+            --secondary: #a855f7;
+            --gradient: linear-gradient(135deg, #a855f7 0%, #ec4899 100%);
+            --text-main: #1f2937;
+            --text-light: #6b7280;
+            --bg-card: #f9fafb;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Plus Jakarta Sans', sans-serif;
+        }
+
+        body {
+            background: #ffffff;
+            overflow-x: hidden;
+        }
+
+        /* --- Global Animations --- */
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(30px); filter: blur(10px); }
+            to { opacity: 1; transform: translateY(0); filter: blur(0); }
+        }
+
+        @keyframes blobShape {
+            0%, 100% { border-radius: 42% 58% 70% 30% / 45% 45% 55% 55%; }
+            33% { border-radius: 70% 30% 46% 54% / 30% 29% 71% 70%; }
+            66% { border-radius: 100% 60% 60% 100% / 100% 100% 60% 60%; }
+        }
+
+        @keyframes marquee {
+            0% { transform: translateX(0); }
+            100% { transform: translateX(-50%); }
+        }
+
+        /* --- Header --- */
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 25px 8%;
+            position: absolute;
+            width: 100%;
+            z-index: 100;
+        }
+
+        .logo { font-size: 28px; font-weight: 800; color: var(--primary); }
+        .nav-links { display: flex; gap: 35px; list-style: none; }
+        .nav-links a { text-decoration: none; color: var(--text-main); font-weight: 600; transition: 0.3s; font-size: 15px; }
+        .nav-links a:hover { color: var(--primary); }
+        
+        .hire-btn-nav {
+            background: var(--gradient);
+            color: white !important;
+            padding: 12px 28px;
+            border-radius: 30px;
+            box-shadow: 0 10px 20px rgba(236, 72, 153, 0.2);
+        }
+
+        /* --- Hero Section --- */
+        .hero {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 160px 8% 100px;
+            background: radial-gradient(circle at 90% 10%, rgba(236, 72, 153, 0.05), transparent 40%);
+        }
+
+        .hero-content { flex: 1; animation: fadeInUp 1s ease forwards; }
+        
+        .hello-box {
+            display: inline-block;
+            padding: 8px 16px;
+            border: 1px dashed var(--primary);
+            color: var(--text-main);
+            font-weight: 600;
+            margin-bottom: 25px;
+        }
+
+        .hero-content h1 {
+            font-size: 56px;
+            font-weight: 800;
+            line-height: 1.2;
+            color: var(--text-main);
+        }
+
+        .hero-content h1 span {
+            color: var(--primary);
+            text-decoration: underline;
+            text-underline-offset: 8px;
+        }
+
+        .hero-content p {
+            color: var(--text-light);
+            margin: 25px 0 40px;
+            max-width: 450px;
+            line-height: 1.6;
+        }
+
+        .hero-btns { display: flex; gap: 20px; }
+        .btn {
+            padding: 16px 35px;
+            border-radius: 15px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            text-decoration: none;
+        }
+
+        .btn-fill { background: var(--gradient); color: white; border: none; }
+        .btn-outline { border: 1.5px solid #E5E7EB; color: var(--text-main); background: transparent; }
+        .btn:hover { transform: scale(1.05) translateY(-5px); box-shadow: 0 15px 30px rgba(0,0,0,0.1); }
+
+        .hero-visual { flex: 1; display: flex; justify-content: flex-end; position: relative; }
+        
+        .blob-wrapper {
+            width: 480px;
+            height: 480px;
+            background: var(--gradient);
+            animation: blobShape 8s linear infinite;
+            overflow: hidden;
+            position: relative;
+            box-shadow: 0 20px 50px rgba(168, 85, 247, 0.3);
+        }
+
+        .blob-wrapper img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transform: scale(1.1);
+        }
+
+        /* --- Marquee --- */
+        .marquee-container {
+            background: var(--primary);
+            padding: 20px 0;
+            overflow: hidden;
+            display: flex;
+            transform: rotate(-2deg);
+            width: 110%;
+            margin-left: -5%;
+        }
+
+        .marquee-content {
+            display: flex;
+            white-space: nowrap;
+            animation: marquee 30s linear infinite;
+        }
+
+        .marquee-item {
+            color: white;
+            font-size: 24px;
+            font-weight: 800;
+            display: flex;
+            align-items: center;
+            padding: 0 40px;
+        }
+
+        .marquee-item i { margin-right: 15px; color: #fbbf24; }
+
+        /* --- Services --- */
+        .services { padding: 100px 8%; }
+        .services-title { font-size: 36px; font-weight: 800; margin-bottom: 50px; }
+        .services-title span { color: var(--primary); }
+
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+
+        .service-card {
+            background: var(--bg-card);
+            padding: 45px;
+            border-radius: 24px;
+            transition: all 0.4s ease;
+            border: 1px solid transparent;
+            cursor: pointer;
+        }
+
+        .service-card:hover {
+            background: white;
+            border-color: #f3f4f6;
+            transform: translateY(-15px);
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.08);
+        }
+
+        .icon-box {
+            width: 60px;
+            height: 60px;
+            background: white;
+            border-radius: 14px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 10px 15px rgba(0,0,0,0.03);
+            margin-bottom: 30px;
+        }
+
+        .service-card h3 { margin-bottom: 15px; font-size: 22px; font-weight: 700; }
+        .service-card p { color: var(--text-light); line-height: 1.6; font-size: 15px; margin-bottom: 25px; }
+        
+        .learn-more {
+            color: var(--text-main);
+            text-decoration: none;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            transition: 0.3s;
+        }
+        .service-card:hover .learn-more { color: var(--primary); transform: translateX(5px); }
+
+.about-section {
+    background: linear-gradient(135deg, #a855f7 0%, #ec4899 100%);
+    padding: 100px 8%;
+    min-height: 80vh;
+    display: flex;
+    align-items: center;
+    position: relative;
+    color: white;
+    overflow: hidden;
+}
+
+.about-container {
+    width: 100%;
+    position: relative;
+}
+
+.section-tag {
+    position: absolute;
+    top: -40px;
+    left: 0;
+    font-size: 32px;
+    font-weight: 800;
+    opacity: 0.9;
+}
+
+/* حركة اللمبة الطائرة */
+.floating-icon {
+    position: absolute;
+    top: 0;
+    right: 0;
+    font-size: 40px;
+    filter: drop-shadow(0 0 20px #fbbf24);
+    animation: flyingLight 4s ease-in-out infinite;
+}
+
+@keyframes flyingLight {
+    0%, 100% { transform: translateY(0) rotate(0deg); }
+    50% { transform: translateY(-20px) rotate(15deg); }
+}
+
+.about-content {
+    display: grid;
+    grid-template-columns: 1fr 1.2fr;
+    gap: 60px;
+    align-items: center;
+}
+
+/* ستايل الصورة بتأثير الـ Blob والطيران */
+.about-blob {
+    width: 400px;
+    height: 400px;
+    background: rgba(255, 255, 255, 0.2);
+    backdrop-filter: blur(10px);
+    border-radius: 40% 60% 70% 30% / 40% 40% 60% 60%;
+    overflow: hidden;
+    border: 2px solid rgba(255, 255, 255, 0.3);
+    animation: floatingImage 6s ease-in-out infinite; /* حركة الطيران */
+}
+
+.about-blob img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+@keyframes floatingImage {
+    0%, 100% { transform: translate(0, 0); border-radius: 40% 60% 70% 30% / 40% 40% 60% 60%; }
+    33% { transform: translate(10px, -15px); border-radius: 60% 40% 30% 70% / 60% 30% 70% 40%; }
+    66% { transform: translate(-10px, 10px); border-radius: 30% 60% 70% 40% / 50% 60% 30% 60%; }
+}
+
+/* ستايل النص والإحصائيات */
+.about-text h3 { font-size: 38px; margin-bottom: 20px; font-weight: 800; }
+.about-text h3 span { color: rgba(255,255,255,0.8); }
+.about-text p { font-size: 18px; line-height: 1.6; margin-bottom: 40px; opacity: 0.9; }
+
+.stats-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    border-top: 1px solid rgba(255, 255, 255, 0.3);
+    padding-top: 30px;
+}
+
+.stat-item h4 { font-size: 32px; font-weight: 800; margin-bottom: 5px; }
+.stat-item p { font-size: 14px; opacity: 0.8; margin-bottom: 0; }
+.tools-section {
+    padding: 100px 8%;
+    text-align: center;
+    background: #ffffff;
+}
+
+.tools-header h2 {
+    font-size: 32px;
+    font-weight: 800;
+    margin-bottom: 10px;
+    background: linear-gradient(90deg, #a855f7, #ec4899);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.tools-header p {
+    font-size: 20px;
+    font-weight: 700;
+    color: #374151;
+    margin-bottom: 60px;
+}
+
+.tools-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+    gap: 25px;
+    max-width: 1100px;
+    margin: 0 auto;
+}
+
+.tool-card {
+    background: #fdfdfd;
+    border: 1px solid #f3f4f6;
+    border-radius: 20px;
+    padding: 30px 20px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 15px;
+    transition: all 0.5s cubic-bezier(0.23, 1, 0.32, 1);
+    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
+    cursor: pointer;
+    position: relative;
+    /* الأنيميشن اللي بيخليها تطير ببطء */
+    animation: floatingTools 4s ease-in-out infinite;
+    animation-delay: calc(var(--order) * 0.2s);
+}
+
+/* توزيع تأخير الأنيميشن ليظهر بشكل عشوائي احترافي */
+.tool-card:nth-child(1) { --order: 1; }
+.tool-card:nth-child(2) { --order: 2; }
+.tool-card:nth-child(3) { --order: 3; }
+.tool-card:nth-child(4) { --order: 4; }
+.tool-card:nth-child(5) { --order: 5; }
+.tool-card:nth-child(6) { --order: 6; }
+
+@keyframes floatingTools {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-10px); }
+}
+
+.tool-card:hover {
+    transform: scale(1.1) translateY(-15px) !important;
+    background: #ffffff;
+    box-shadow: 0 20px 40px rgba(168, 85, 247, 0.15);
+    border-color: #ec4899;
+}
+
+.tool-icon {
+    width: 60px;
+    height: 60px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.tool-icon img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    transition: transform 0.3s ease;
+}
+
+.tool-card:hover .tool-icon img {
+    transform: rotate(10deg) scale(1.2);
+}
+
+.tool-card span {
+    font-weight: 700;
+    color: #111827;
+}
+.projects-section {
+    padding: 100px 8%;
+    background-color: #f3f4f6;
+}
+
+.projects-header h2 {
+    font-size: 36px;
+    font-weight: 800;
+    margin-bottom: 50px;
+}
+
+.projects-header span { color: #ec4899; }
+
+.projects-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(450px, 1fr));
+    gap: 40px;
+}
+
+.project-card {
+    background: white;
+    border-radius: 30px;
+    padding: 20px;
+    transition: transform 0.1s ease-out, box-shadow 0.3s ease;
+    transform-style: preserve-3d; /* لتفعيل أبعاد الـ 3D */
+    perspective: 1000px;
+    cursor: pointer;
+}
+
+.project-image {
+    width: 100%;
+    border-radius: 20px;
+    overflow: hidden;
+    margin-bottom: 25px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+}
+
+.project-image img {
+    width: 100%;
+    transition: transform 0.5s ease;
+}
+
+.project-card:hover .project-image img {
+    transform: scale(1.05);
+}
+
+.tags {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 15px;
+}
+
+.tags span {
+    border: 1.5px solid #e5e7eb;
+    padding: 6px 15px;
+    border-radius: 50px;
+    font-size: 13px;
+    font-weight: 600;
+    color: #4b5563;
+}
+
+.project-info h3 {
+    font-size: 22px;
+    font-weight: 800;
+    line-height: 1.4;
+    color: #1f2937;
+    margin-bottom: 20px;
+}
+
+.arrow-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 45px;
+    height: 45px;
+    background: linear-gradient(135deg, #a855f7, #ec4899);
+    color: white;
+    text-decoration: none;
+    border-radius: 50%;
+    float: right;
+    font-size: 20px;
+    transition: 0.3s;
+}
+
+.arrow-btn:hover {
+    transform: scale(1.2) rotate(-45deg);
+}
+.connect-section {
+    padding: 80px 8% 120px;
+    background-color: #ffffff;
+}
+
+.connect-title {
+    font-size: 36px;
+    font-weight: 800;
+    color: #a855f7;
+    margin-bottom: 50px;
+}
+
+.connect-title span { color: #ec4899; }
+
+.connect-content {
+    display: flex;
+    align-items: center;
+    gap: 40px;
+}
+
+.contact-illustration {
+    width: 120px;
+    height: 120px;
+}
+
+/* حركة الـ Wiggle للأيقونة */
+.wiggle-icon {
+    width: 100%;
+    animation: wiggle 3s ease-in-out infinite;
+}
+
+@keyframes wiggle {
+    0%, 100% { transform: rotate(0deg) scale(1); }
+    25% { transform: rotate(-5deg) scale(1.05); }
+    75% { transform: rotate(5deg) scale(1.05); }
+}
+
+.connect-text p {
+    font-size: 18px;
+    color: #374151;
+    max-width: 700px;
+    line-height: 1.6;
+    margin-bottom: 40px;
+    font-weight: 500;
+}
+
+/* ستايل الزراير بتأثير النبض */
+.social-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 15px;
+}
+
+.social-btn {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 12px 25px;
+    border: 1.5px solid #e5e7eb;
+    border-radius: 50px;
+    text-decoration: none;
+    color: #1f2937;
+    font-weight: 700;
+    font-size: 15px;
+    transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    position: relative;
+    overflow: hidden;
+}
+
+/* تأثير الـ Hover الملون */
+.social-btn:hover {
+    border-color: #ec4899;
+    transform: translateY(-5px);
+    box-shadow: 0 10px 20px rgba(236, 72, 153, 0.15);
+}
+
+/* حركة النبض (Pulse) عند الوقوف بالماوس */
+.social-btn::after {
+    content: '';
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    top: 0;
+    left: 0;
+    background: linear-gradient(135deg, rgba(168, 85, 247, 0.1), rgba(236, 72, 153, 0.1));
+    opacity: 0;
+    transition: 0.3s;
+}
+
+.social-btn:hover::after {
+    animation: pulseEffect 1.5s infinite;
+    opacity: 1;
+}
+
+@keyframes pulseEffect {
+    0% { transform: scale(0.9); opacity: 0.7; }
+    100% { transform: scale(1.4); opacity: 0; }
+}
+
+.social-btn i {
+    font-size: 18px;
+    background: linear-gradient(135deg, #a855f7, #ec4899);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+    </style>
+</head>
+<body>
+
+    <nav>
+        <div class="logo">M</div>
+        <ul class="nav-links">
+            <li><a href="#">Home</a></li>
+            <li><a href="#">Services</a></li>
+            <li><a href="#">About Me</a></li>
+            <li><a href="#">Skills</a></li>
+            <li><a href="#">Projects</a></li>
+            <li><a href="#" class="hire-btn-nav">Hire me</a></li>
+        </ul>
+    </nav>
+
+    <section class="hero">
+        <div class="hero-content">
+            <div class="hello-box">Hello There!</div>
+            <h1>I'm <span>Mariam Noaman</span><br>UI/UX Designer<br>Based in Egypt.</h1>
+            <p>UI/UX Designer passionate about creating simple, user-friendly, and visually engaging digital experiences.</p>
+            <div class="hero-btns">
+                <a href="#" class="btn btn-fill">View My Portfolio</a>
+                <a href="#" class="btn btn-outline">Hire Me</a>
+            </div>
+        </div>
+        <div class="hero-visual">
+            <div class="blob-wrapper">
+                <!-- Replace with your image -->
+                <img src="Profile Picture Group.png" alt="Mariam">
+            </div>
+        </div>
+    </section>
+
+    <div class="marquee-container">
+        <div class="marquee-content">
+            <div class="marquee-item">✦ APP DESIGN</div>
+            <div class="marquee-item">✦ WEBSITE DESIGN</div>
+            <div class="marquee-item">✦ UX RESEARCH</div>
+            <div class="marquee-item">✦ UI DESIGN</div>
+            <div class="marquee-item">✦ PROTOTYPING</div>
+            <!-- Duplicate for infinite effect -->
+            <div class="marquee-item">✦ APP DESIGN</div>
+            <div class="marquee-item">✦ WEBSITE DESIGN</div>
+            <div class="marquee-item">✦ UX RESEARCH</div>
+            <div class="marquee-item">✦ UI DESIGN</div>
+            <div class="marquee-item">✦ PROTOTYPING</div>
+        </div>
+    </div>
+
+    <section class="services">
+        <h2 class="services-title"><span>Services</span> I Provide</h2>
+        <div class="services-grid">
+            <div class="service-card">
+                <div class="icon-box">🧠</div>
+                <h3>UX Research</h3>
+                <p>Analyzing user needs and creating user flows and wireframes to organize the user journey.</p>
+                <a href="#" class="learn-more">Learn More ➔</a>
+            </div>
+            <div class="service-card">
+                <div class="icon-box">🎨</div>
+                <h3>UI Design</h3>
+                <p>Designing attractive and user-friendly interfaces for mobile apps and websites.</p>
+                <a href="#" class="learn-more">Learn More ➔</a>
+            </div>
+            <div class="service-card">
+                <div class="icon-box">✨</div>
+                <h3>Prototyping & Interaction</h3>
+                <p>Turning designs into interactive prototypes that allow testing the product before development.</p>
+                <a href="#" class="learn-more">Learn More ➔</a>
+            </div>
+        </div>
+    </section>
+
+    <section id="about" class="about-section">
+    <div class="about-container">
+        <!-- العنوان الجانبي -->
+        <h2 class="section-tag">About Me</h2>
+        
+        <!-- الأيقونة الطائرة (اللمبة) -->
+        <div class="floating-icon">💡</div>
+
+        <div class="about-content">
+            <!-- الجزء الأيسر: الصورة بتأثير الطيران -->
+            <div class="about-visual">
+                <div class="about-blob">
+                    <img src="21 1.png" alt="Mariam Noaman">
+                </div>
+            </div>
+
+            <!-- الجزء الأيمن: النص والإحصائيات -->
+            <div class="about-text">
+                <h3>Who Is <span>Mariam Noaman?</span></h3>
+                <p>
+                    I am a UI/UX designer passionate about creating clean, user-friendly interfaces. 
+                    I enjoy solving problems through design and building digital experiences 
+                    that are both functional and visually engaging.
+                </p>
+
+                <!-- الإحصائيات (Stats) -->
+                <div class="stats-grid">
+                    <div class="stat-item">
+                        <h4>20+</h4>
+                        <p>Project Completed</p>
+                    </div>
+                    <div class="stat-item">
+                        <h4>15+</h4>
+                        <p>Industry Covered</p>
+                    </div>
+                    <div class="stat-item">
+                        <h4>1+</h4>
+                        <p>Years Of Experience</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+<section id="skills" class="tools-section">
+    <div class="tools-header">
+        <h2 class="gradient-text">Exploring the Tools</h2>
+        <p>Behind My Design</p>
+    </div>
+
+    <div class="tools-grid">
+        <!-- Figma -->
+        <div class="tool-card">
+            <div class="tool-icon"><img src="Social media & Software icons.png" alt="Figma"></div>
+            <span>Figma</span>
+        </div>
+        <!-- Notion -->
+        <div class="tool-card">
+            <div class="tool-icon"><img src="notion.png" alt="Notion"></div>
+            <span>Notion</span>
+        </div>
+        <!-- ChatGPT -->
+        <div class="tool-card">
+            <div class="tool-icon"><img src="chat.png" alt="ChatGPT"></div>
+            <span>ChatGPT</span>
+        </div>
+        <!-- Canva -->
+        <div class="tool-card">
+            <div class="tool-icon"><img src="canva.png" alt="Canva"></div>
+            <span>Canva</span>
+        </div>
+        <!-- Photoshop -->
+        <div class="tool-card">
+            <div class="tool-icon"><img src="ps.png" alt="PS"></div>
+            <span>PS</span>
+        </div>
+        <!-- Illustrator -->
+        <div class="tool-card">
+            <div class="tool-icon"><img src="ai.png" alt="Illustrator"></div>
+            <span>Illustrator</span>
+        </div>
+    </div>
+</section>
+<section id="projects" class="projects-section">
+    <div class="projects-header">
+        <h2>My Latest <span>Project</span></h2>
+    </div>
+
+    <div class="projects-grid">
+        <!-- Project 1 -->
+        <div class="project-card">
+            <div class="project-image">
+                <img src="Slide 16_9 - 1 1.png" alt="Social Media App">
+            </div>
+            <div class="project-info">
+                <div class="tags">
+                    <span>UI/UX Design</span>
+                    <span>App Design</span>
+                    <span>Case Study</span>
+                </div>
+                <h3>Modern Social Media App UI/UX Case Study</h3>
+                <a href="#" class="arrow-btn">→</a>
+            </div>
+        </div>
+
+        <!-- Project 2 -->
+        <div class="project-card">
+            <div class="project-image">
+                <img src="Slide 16_9 - 2 2.png" alt="Together App">
+            </div>
+            <div class="project-info">
+                <div class="tags">
+                    <span>UI/UX Design</span>
+                    <span>App Design</span>
+                    <span>Case Study</span>
+                </div>
+                <h3>Modern Cover Presentation UI/UX Case Study</h3>
+                <a href="#" class="arrow-btn">→</a>
+            </div>
+        </div>
+
+        <!-- أضيفي باقي المشاريع بنفس الطريقة -->
+   <div class="project-card">
+            <div class="project-image">
+                <img src="Desktop - 5 1.png" alt="Galleru web">
+            </div>
+            <div class="project-info">
+                <div class="tags">
+                    <span>UI/UX Design</span>
+                    <span>App Design</span>
+                    <span>Case Study</span>
+                </div>
+                <h3>Modern Cover Presentation UI/UX Case Study</h3>
+                <a href="#" class="arrow-btn">→</a>
+            </div>
+        </div>
+        <div class="project-card">
+            <div class="project-image">
+                <img src="33 (1) 1.png" alt="Learning app">
+            </div>
+            <div class="project-info">
+                <div class="tags">
+                    <span>UI/UX Design</span>
+                    <span>App Design</span>
+                    <span>Case Study</span>
+                </div>
+                <h3>Modern Cover Presentation UI/UX Case Study</h3>
+                <a href="#" class="arrow-btn">→</a>
+            </div>
+        </div>
+</section>
+<section id="contact" class="connect-section">
+    <div class="connect-container">
+        <h2 class="connect-title">Let's <span>Connect</span></h2>
+        
+        <div class="connect-content">
+            <!-- الأيقونة التفاعلية -->
+            <div class="contact-illustration">
+                <img src="communicate_2343723 1.png" alt="Contact Icon" class="wiggle-icon">
+            </div>
+            
+            <div class="connect-text">
+                <p>Let's work together to create meaningful and user-friendly digital experiences. Feel free to reach out if you'd like to collaborate or discuss a project.</p>
+                
+                <!-- روابط التواصل -->
+                <div class="social-links">
+                    <a href="#" class="social-btn linkedin">
+                        <i class="fab fa-linkedin"></i> Linked In
+                    </a>
+                    <a href="#" class="social-btn behance">
+                        <i class="fab fa-behance"></i> Behance
+                    </a>
+                    <a href="#" class="social-btn whatsapp">
+                        <i class="fab fa-whatsapp"></i> WhatsApp
+                    </a>
+                    <a href="#" class="social-btn email">
+                        <i class="fas fa-envelope"></i> E-mail
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+</body>
+</html>
